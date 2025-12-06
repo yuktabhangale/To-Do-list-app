@@ -1,0 +1,64 @@
+<div class="slds-modal slds-fade-in-open">
+  <div class="slds-modal__container">
+    <header class="slds-modal__header">
+      <h2 class="slds-text-heading_medium">
+        {{ task ? 'Edit Task' : 'New Task' }}
+      </h2>
+    </header>
+
+    <div class="slds-modal__content slds-p-around_medium">
+      <form #f="ngForm">
+        <div class="slds-form-element slds-m-bottom_medium">
+          <label class="slds-form-element__label">Title</label>
+          <div class="slds-form-element__control">
+            <input class="slds-input" [(ngModel)]="title" name="title" />
+          </div>
+        </div>
+
+        <div class="slds-form-element slds-m-bottom_medium">
+          <label class="slds-form-element__label">Description</label>
+          <div class="slds-form-element__control">
+            <textarea class="slds-textarea" [(ngModel)]="description" name="description"></textarea>
+          </div>
+        </div>
+
+        <div class="slds-form-element slds-m-bottom_medium">
+          <label class="slds-form-element__label">Status</label>
+          <div class="slds-form-element__control">
+            <select class="slds-select" [(ngModel)]="status" name="status">
+              <option value="not started">Not Started</option>
+              <option value="in progress">In Progress</option>
+              <option value="completed">Completed</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="slds-form-element slds-m-bottom_medium">
+          <label class="slds-form-element__label">Due Date</label>
+          <div class="slds-form-element__control">
+            <input type="date" class="slds-input" [(ngModel)]="dueDate" name="dueDate" />
+          </div>
+        </div>
+
+        <div class="slds-form-element slds-m-bottom_medium">
+          <label class="slds-form-element__label">Priority</label>
+          <div class="slds-form-element__control">
+            <select class="slds-select" [(ngModel)]="priority" name="priority">
+              <option value="low">Low</option>
+              <option value="normal">Normal</option>
+              <option value="high">High</option>
+            </select>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <footer class="slds-modal__footer">
+      <button class="slds-button slds-button_neutral" (click)="close.emit()">Cancel</button>
+
+      <button class="slds-button slds-button_brand" (click)="saveTask()">Save</button>
+    </footer>
+  </div>
+</div>
+
+<div class="slds-backdrop slds-backdrop_open"></div>

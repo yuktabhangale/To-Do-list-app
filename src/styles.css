@@ -1,0 +1,22 @@
+/* You can add global styles to this file, and also import other style files */
+/* Small tweaks to match the screenshots */
+body { font-family: Arial, sans-serif; background:#f6f6f6; }
+.app-shell { padding: 18px; max-width:1100px; margin: 20px auto; }
+.slds-card { box-shadow: none; border: 1px solid #e0e0e0; background: white; }
+.table-actions { display:flex; gap:8px; align-items:center; }
+.pseudo-dt { width:100%; }
+.task-row { display:flex; justify-content:space-between; align-items:center; padding:12px 8px; border-bottom:1px solid #eee; }
+.task-title { font-weight:600; }
+.modal-backdrop { position:fixed; inset:0; background: rgba(0,0,0,0.32); display:flex; align-items:center; justify-content:center; z-index:1000; }
+.modal-card { width:720px; background:white; border-radius:4px; box-shadow:0 6px 18px rgba(0,0,0,0.2); }
+.modal-header { padding:18px; border-bottom:1px solid #eee; text-align:center; font-size:20px; }
+.modal-body { padding:18px; }
+.modal-footer { padding:12px 18px; border-top:1px solid #eee; display:flex; justify-content:flex-end; gap:10px; }
+.btn-primary { background:#6b8f6b; color:white; border:none; padding:8px 14px; border-radius:4px; }
+.btn-cancel { background:#f3d37a; color:#6b5a2f; border:none; padding:8px 14px; border-radius:4px; }
+.btn-delete { background:#d14836; color:white; border:none; padding:8px 14px; border-radius:4px; }
+.small-muted { color:#777; font-size:13px; }
+.table-head { display:flex; padding:12px 8px; font-weight:700; background:#fafafa; border-bottom:1px solid #eee; }
+.col { flex:1; }
+.col.small { flex:0 0 120px; }
+.col.xsmall { flex:0 0 80px; }

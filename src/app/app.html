@@ -1,0 +1,21 @@
+<div class="slds-p-around_large">
+  <div class="slds-p-around_large">
+    <h1 class="slds-text-heading_large">To-Do List</h1>
+
+    <app-task-list
+      (add)="openAdd()"
+      (edit)="openEdit($event)"
+      (delete)="openDelete($event)"
+    ></app-task-list>
+
+    <!-- Add/Edit Modal -->
+    <app-task-form *ngIf="showForm" [task]="selectedTask" (close)="closeForm()"></app-task-form>
+
+    <!-- Delete Modal -->
+    <app-confirm-delete
+      *ngIf="showDelete"
+      [task]="selectedTask"
+      (close)="closeDelete()"
+    ></app-confirm-delete>
+  </div>
+</div>

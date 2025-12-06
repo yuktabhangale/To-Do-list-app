@@ -1,0 +1,62 @@
+<div class="slds-m-top_large">
+  <div class="slds-grid slds-grid_align-spread slds-m-bottom_small">
+    <div class="slds-form-element" style="width: 300px">
+      <div class="slds-form-element__control">
+        <input
+          type="text"
+          class="slds-input"
+          placeholder="Search by title..."
+          [(ngModel)]="searchTerm"
+          (ngModelChange)="filterTasks()"
+        />
+      </div>
+    </div>
+    <div>
+      <button class="slds-button slds-button_brand" (click)="add.emit()">New</button>
+    </div>
+  </div>
+
+  <table class="slds-table slds-table_cell-buffer slds-table_bordered">
+    <thead>
+      <tr class="slds-line-height_reset">
+        <th>Title</th>
+        <th>Description</th>
+        <th style="width: 120px">Status</th>
+        <th style="width: 120px">Due Date</th>
+        <th style="width: 100px">Priority</th>
+        <th style="width: 140px">Actions</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let task of tasks">
+        <td>{{ task.title }}</td>
+        <td>{{ task.description }}</td>
+        <td>
+          <span class="slds-badge slds-m-left_x-small" [ngClass]="getStatusClass(task.status)">
+            {{ task.status | uppercase }}
+          </span>
+        </td>
+        
+        <td>{{ task.dueDate | date : 'dd-MMM-yyyy' }}</td>
+        <td>
+          <span class="slds-badge slds-m-left_x-small" [ngClass]="getPriorityClass(task.priority)">
+            {{ task?.priority | uppercase }}
+          </span>
+        </td>
+        <td>
+          <button
+            class="slds-button slds-button_neutral slds-m-right_x-small"
+            (click)="edit.emit(task)"
+          >
+            Edit
+          </button>
+
+          <button class="slds-button slds-button_destructive" (click)="delete.emit(task)">
+            Delete
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
